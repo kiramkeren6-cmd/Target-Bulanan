@@ -1,0 +1,11 @@
+{
+  "name": "Dapur Kirom",
+  "short_name": "Dapur Kirom",
+  "description": "Aplikasi pengelolaan keuangan, belanja, dan tabungan.",
+  "start_url": "/Target-Bulanan/",
+  "scope": "/Target-Bulanan/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f2f6fb",
+  "theme_color": "#123b60"
+}
