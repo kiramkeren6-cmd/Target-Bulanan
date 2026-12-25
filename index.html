@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dapur Kirom</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eef3fa;color:#17365d;font-family:Arial,sans-serif}
+header{background:#173d70;color:white;padding:25px 20px;border-radius:0 0 22px 22px}
+header h1{margin:0;font-size:25px}
+header p{color:#c5d9f5}
+main{padding:18px;max-width:600px;margin:auto}
+.card{background:white;padding:18px;border-radius:15px;margin-bottom:15px;box-shadow:0 3px 12px #0000000c}
+h3{margin-top:0}
+.amount{font-size:25px;font-weight:bold}
+.row{display:flex;justify-content:space-between;margin:12px 0}
+input,button{width:100%;padding:12px;border-radius:9px;border:1px solid #ccd7e5;margin:6px 0}
+button{background:#1d5795;color:white;border:0;font-weight:bold}
+small{color:#718096}
+</style>
+</head>
+<body>
+<header>
+<h1>Dapur Kirom</h1>
+<p>Kelola belanja, tabungan dan kebutuhan dapur.</p>
+</header>
+<main>
+<div class="card">
+<small>SALDO TERSISA</small>
+<div class="amount" id="saldo">0 EGP</div>
+</div>
+
+<div class="card">
+<h3>Anggaran Mingguan</h3>
+<div class="row"><span>Batas belanja</span><b>Rp350.000</b></div>
+<div class="row"><span>Tabungan tambahan</span><b>Rp150.000</b></div>
+<div class="row"><span>Tabungan wajib</span><b>Rp120.000</b></div>
+</div>
+
+<div class="card">
+<h3>Tabungan Bulanan</h3>
+<div class="row"><span>Target</span><b>2.000 EGP</b></div>
+<div class="row"><span>Cadangan minyak</span><b>140 EGP</b></div>
+<div class="row"><span>Tabungan terkumpul</span><b id="tabungan">0 EGP</b></div>
+</div>
+
+<div class="card">
+<h3>Catat Belanja</h3>
+<input id="nama" placeholder="Nama barang">
+<input id="harga" type="number" placeholder="Harga dalam EGP">
+<button onclick="tambah()">Simpan Belanja</button>
+<div id="daftar"></div>
+</div>
+
+</main>
+<script>
+let total=0;
+let tabungan=0;
+function tambah(){
+let nama=document.getElementById('nama').value;
+let harga=Number(document.getElementById('harga').value);
+if(!nama||harga<=0)return alert('Masukkan barang dan harga!');
+total+=harga;
+document.getElementById('saldo').innerText=total+' EGP pengeluaran';
+document.getElementById('daftar').innerHTML+=
+'<div class="row"><span>'+nama+'</span><b>'+harga+' EGP</b></div>';
+document.getElementById('nama').value='';
+document.getElementById('harga').value='';
+}
+</script>
+</body>
+</html>
