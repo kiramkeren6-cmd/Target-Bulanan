@@ -6,615 +6,449 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dapur Kirom</title>
 <style>
-:root {
-  --blue:#1769aa;
-  --dark:#123b60;
-  --bg:#f2f6fb;
-  --green:#168653;
-  --red:#c13d48;
-}
-* { box-sizing:border-box; }
-body {
-  margin:0;
-  background:var(--bg);
-  color:#203449;
-  font-family:Arial,sans-serif;
-}
-header {
-  background:linear-gradient(135deg,#123b60,#2185c5);
-  color:white;
-  padding:25px 18px;
-}
-header h1 { margin:0 0 6px; font-size:25px; }
-header p { margin:0; font-size:13px; opacity:.85; }
-main { max-width:850px; margin:auto; padding:15px; }
-.card {
-  background:white;
-  border-radius:14px;
-  padding:17px;
-  margin-bottom:14px;
-  box-shadow:0 2px 9px #173b6010;
-}
-h2 { font-size:17px; margin:0 0 14px; color:var(--dark); }
-.grid {
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:10px;
-}
-.stat {
-  background:#f0f6fc;
-  border-radius:10px;
-  padding:13px;
-  min-width:0;
-}
-.stat small {
-  display:block;
-  color:#64778b;
-  font-size:12px;
-  margin-bottom:7px;
-}
-.stat strong {
-  font-size:18px;
-  overflow-wrap:anywhere;
-}
-label {
-  display:block;
-  font-size:13px;
-  font-weight:bold;
-  color:#344b60;
-  margin-top:10px;
-}
-input {
-  width:100%;
-  padding:12px;
-  border:1px solid #ccd8e4;
-  border-radius:9px;
-  margin:6px 0 12px;
-  font:inherit;
-  background:white;
-}
-button {
-  width:100%;
-  border:0;
-  border-radius:9px;
-  padding:12px 15px;
-  background:var(--blue);
-  color:white;
-  font-weight:bold;
-  font-size:14px;
-  cursor:pointer;
-  margin:3px 0;
-}
-button.green { background:var(--green); }
-button.secondary { background:#e7f0f9; color:var(--dark); }
-button.red { background:var(--red); }
-.note {
-  color:#718195;
-  font-size:12px;
-  line-height:1.6;
-}
-.item {
-  padding:11px 0;
-  border-bottom:1px solid #edf1f5;
-  font-size:13px;
-  line-height:1.5;
-}
-.item:last-child { border:0; }
-footer {
-  text-align:center;
-  color:#8291a0;
-  font-size:11px;
-  padding:15px;
-}
-@media(max-width:420px) {
-  .stat strong { font-size:15px; }
-}
+:root{--blue:#1769aa;--dark:#123b60;--bg:#f2f6fb;--green:#168653;--red:#c13d48}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#203449;font-family:Arial,sans-serif}
+header{background:linear-gradient(135deg,#123b60,#2185c5);color:white;padding:25px 18px}
+header h1{margin:0 0 6px;font-size:25px}
+header p{margin:0;font-size:13px;opacity:.85}
+main{max-width:850px;margin:auto;padding:15px}
+.card{background:white;border-radius:14px;padding:17px;margin-bottom:14px;box-shadow:0 2px 9px #173b6010}
+h2{font-size:17px;margin:0 0 14px;color:var(--dark)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat{background:#f0f6fc;border-radius:10px;padding:13px;min-width:0}
+.stat small{display:block;color:#64778b;font-size:12px;margin-bottom:7px}
+.stat strong{font-size:18px;overflow-wrap:anywhere}
+label{display:block;font-size:13px;font-weight:bold;color:#344b60;margin-top:10px}
+input{width:100%;padding:12px;border:1px solid #ccd8e4;border-radius:9px;margin:6px 0 12px;font:inherit;background:white}
+button{width:100%;border:0;border-radius:9px;padding:12px 15px;background:var(--blue);color:white;font-weight:bold;font-size:14px;cursor:pointer;margin:3px 0}
+button.green{background:var(--green)}
+button.secondary{background:#e7f0f9;color:var(--dark)}
+button.red{background:var(--red)}
+.note{color:#718195;font-size:12px;line-height:1.6}
+.item{padding:11px 0;border-bottom:1px solid #edf1f5;font-size:13px;line-height:1.5}
+.item:last-child{border:0}
+.report-row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #edf1f5;font-size:13px}
+.report-row strong{text-align:right;overflow-wrap:anywhere}
+footer{text-align:center;color:#8291a0;font-size:11px;padding:15px}
+@media(max-width:420px){.stat strong{font-size:15px}}
 </style>
 </head>
-
 <body>
 <header>
-  <h1>Dapur Kirom</h1>
-  <p>Pengelolaan keuangan, belanja, dan tabungan</p>
+<h1>Dapur Kirom</h1>
+<p>Pengelolaan keuangan, belanja, dan tabungan</p>
 </header>
 
 <main>
 
 <section class="card">
-  <h2>Ringkasan Keuangan</h2>
-  <div class="grid">
-    <div class="stat">
-      <small>Saldo Rupiah tersedia</small>
-      <strong id="idr">Rp0</strong>
-    </div>
-    <div class="stat">
-      <small>Dompet belanja EGP</small>
-      <strong id="wallet">0 EGP</strong>
-    </div>
-    <div class="stat">
-      <small>Tabungan wajib IDR</small>
-      <strong id="savingIDR">Rp0</strong>
-    </div>
-    <div class="stat">
-      <small>Tabungan EGP</small>
-      <strong id="savingEGP">0 EGP</strong>
-    </div>
-  </div>
+<h2>Ringkasan Keuangan</h2>
+<div class="grid">
+<div class="stat"><small>Saldo Rupiah tersedia</small><strong id="idr">Rp0</strong></div>
+<div class="stat"><small>Dompet belanja EGP</small><strong id="wallet">0 EGP</strong></div>
+<div class="stat"><small>Tabungan wajib IDR</small><strong id="savingIDR">Rp0</strong></div>
+<div class="stat"><small>Tabungan EGP</small><strong id="savingEGP">0 EGP</strong></div>
+</div>
 </section>
 
 <section class="card">
-  <h2>Pengaturan Kurs</h2>
-  <label>Rp1.000.000 = berapa EGP?</label>
-  <input id="rate" type="number" min="1" placeholder="Contoh: 7000">
-  <button onclick="saveRate()">Simpan Kurs</button>
-  <p class="note">Kurs ini digunakan untuk menghitung hasil penukaran Rupiah ke EGP.</p>
+<h2>Pengaturan Kurs</h2>
+<label>Rp1.000.000 = berapa EGP?</label>
+<input id="rate" type="number" min="1" placeholder="Contoh: 7000">
+<button onclick="saveRate()">Simpan Kurs</button>
+<p class="note">Kurs digunakan untuk menghitung penukaran Rupiah ke EGP.</p>
 </section>
 
 <section class="card">
-  <h2>1. Pemasukan</h2>
-  <label>Jumlah uang kiriman (Rupiah)</label>
-  <input id="income" type="number" min="1" placeholder="Contoh: 1350000">
-  <button class="green" onclick="addIncome()">Catat Pemasukan</button>
+<h2>1. Pemasukan</h2>
+<label>Jumlah uang kiriman (Rupiah)</label>
+<input id="income" type="number" min="1" placeholder="Contoh: 1350000">
+<button class="green" onclick="addIncome()">Catat Pemasukan</button>
 </section>
 
 <section class="card">
-  <h2>2. Tabungan Wajib IDR</h2>
-  <div class="grid">
-    <div class="stat">
-      <small>Tabungan wajib mingguan</small>
-      <strong>Rp120.000</strong>
-    </div>
-    <div class="stat">
-      <small>Tabungan wajib bulanan</small>
-      <strong>Rp200.000</strong>
-    </div>
-  </div>
-  <p class="note">
-    Tabungan mingguan disetor satu kali setiap minggu.
-    Tabungan bulanan disetor satu kali setiap bulan.
-  </p>
-  <button onclick="saveWeekly()">Setor Tabungan Mingguan Rp120.000</button>
-  <button class="secondary" onclick="saveMonthly()">Setor Tabungan Bulanan Rp200.000</button>
-  <p class="note" id="savingStatus"></p>
+<h2>2. Tabungan Wajib IDR</h2>
+<div class="grid">
+<div class="stat"><small>Wajib mingguan</small><strong>Rp120.000</strong></div>
+<div class="stat"><small>Wajib bulanan</small><strong>Rp200.000</strong></div>
+</div>
+<p class="note">Mingguan disetor satu kali setiap minggu. Bulanan disetor satu kali setiap bulan.</p>
+<button onclick="saveWeekly()">Setor Tabungan Mingguan Rp120.000</button>
+<button class="secondary" onclick="saveMonthly()">Setor Tabungan Bulanan Rp200.000</button>
+<p class="note" id="savingStatus"></p>
 </section>
 
 <section class="card">
-  <h2>3. Anggaran Belanja Mingguan</h2>
-  <div class="stat">
-    <small>Batas anggaran per minggu</small>
-    <strong>Rp350.000</strong>
-  </div>
-  <label>Jumlah Rupiah yang ingin ditukar</label>
-  <input id="exchange" type="number" min="1" placeholder="Maksimal Rp350.000">
-  <button class="green" onclick="exchangeMoney()">Tukar Rupiah ke EGP</button>
-  <p class="note" id="exchangeStatus"></p>
+<h2>3. Anggaran Belanja Mingguan</h2>
+<div class="stat"><small>Batas anggaran per minggu</small><strong>Rp350.000</strong></div>
+<label>Jumlah Rupiah yang ingin ditukar</label>
+<input id="exchange" type="number" min="1" placeholder="Maksimal Rp350.000">
+<button class="green" onclick="exchangeMoney()">Tukar Rupiah ke EGP</button>
+<p class="note" id="exchangeStatus"></p>
 </section>
 
 <section class="card">
-  <h2>4. Catat Belanja</h2>
-  <label>Nama barang atau kebutuhan</label>
-  <input id="expenseName" placeholder="Contoh: Telur, beras, minyak">
-  <label>Jumlah pengeluaran (EGP)</label>
-  <input id="expenseAmount" type="number" min="1" placeholder="Contoh: 150">
-  <button onclick="addExpense()">Catat Pengeluaran</button>
+<h2>4. Catat Belanja</h2>
+<label>Nama barang atau kebutuhan</label>
+<input id="expenseName" placeholder="Contoh: Telur, beras, minyak">
+<label>Jumlah pengeluaran (EGP)</label>
+<input id="expenseAmount" type="number" min="1" placeholder="Contoh: 150">
+<button onclick="addExpense()">Catat Pengeluaran</button>
 </section>
 
 <section class="card">
-  <h2>5. Tutup Minggu</h2>
-  <p class="note">
-    Sisa uang EGP di dompet belanja akan dipindahkan ke tabungan EGP.
-    Setelah ditutup, minggu tersebut tidak bisa digunakan untuk transaksi baru.
-  </p>
-  <button class="green" onclick="closeWeek()">Pindahkan Sisa ke Tabungan EGP</button>
+<h2>5. Tutup Minggu</h2>
+<p class="note">Sisa uang EGP di dompet belanja dipindahkan ke tabungan EGP. Minggu yang sudah ditutup tidak bisa digunakan lagi.</p>
+<button class="green" onclick="closeWeek()">Pindahkan Sisa ke Tabungan EGP</button>
 </section>
 
 <section class="card">
-  <h2>Riwayat Transaksi</h2>
-  <div id="history">
-    <p class="note">Belum ada transaksi.</p>
-  </div>
+<h2>6. Laporan Mingguan</h2>
+<p class="note" id="weekTitle"></p>
+<div id="weeklyReport"></div>
 </section>
 
 <section class="card">
-  <h2>Cadangan Data</h2>
-  <button class="secondary" onclick="backup()">Unduh Cadangan Data</button>
-  <label>Pulihkan dari file cadangan JSON</label>
-  <input type="file" id="restoreFile" accept=".json">
-  <button class="secondary" onclick="restore()">Pulihkan Data</button>
+<h2>7. Laporan Bulanan</h2>
+<p class="note" id="monthTitle"></p>
+<div id="monthlyReport"></div>
+</section>
+
+<section class="card">
+<h2>Riwayat Transaksi</h2>
+<div id="history"><p class="note">Belum ada transaksi.</p></div>
+</section>
+
+<section class="card">
+<h2>Cadangan Data</h2>
+<button class="secondary" onclick="backup()">Unduh Cadangan Data</button>
+<label>Pulihkan dari file cadangan JSON</label>
+<input type="file" id="restoreFile" accept=".json">
+<button class="secondary" onclick="restore()">Pulihkan Data</button>
 </section>
 
 </main>
-
 <footer>Dapur Kirom · Catatan keuangan pribadi</footer>
 
 <script>
-const KEY = "dapurKirom_accounting_v3";
+const KEY="dapurKirom_accounting_v3";
 
-function emptyData() {
-  return {
-    rate:0,
-    income:0,
-    savedIDR:0,
-    savedEGP:0,
-    weeklySavings:{},
-    monthlySavings:{},
-    weeks:{},
-    history:[]
-  };
+function emptyData(){
+ return {
+  rate:0,income:0,savedIDR:0,savedEGP:0,
+  weeklySavings:{},monthlySavings:{},
+  weeks:{},history:[],transactions:[]
+ };
 }
 
-function loadData() {
-  try {
-    const saved = JSON.parse(localStorage.getItem(KEY));
-    return saved && typeof saved === "object"
-      ? {...emptyData(),...saved}
-      : emptyData();
-  } catch(e) {
-    return emptyData();
-  }
+function loadData(){
+ try{
+  const saved=JSON.parse(localStorage.getItem(KEY));
+  return saved&&typeof saved==="object"
+   ? {...emptyData(),...saved,
+      transactions:Array.isArray(saved.transactions)?saved.transactions:[],
+      history:Array.isArray(saved.history)?saved.history:[],
+      weeks:saved.weeks||{},
+      weeklySavings:saved.weeklySavings||{},
+      monthlySavings:saved.monthlySavings||{}}
+   :emptyData();
+ }catch(e){return emptyData();}
 }
 
-let data = loadData();
+let data=loadData();
 
-function persist() {
-  localStorage.setItem(KEY,JSON.stringify(data));
-  render();
+function persist(){
+ localStorage.setItem(KEY,JSON.stringify(data));
+ render();
 }
 
-function money(n) {
-  return "Rp" + Math.round(n).toLocaleString("id-ID");
+function money(n){
+ return "Rp"+Math.round(n).toLocaleString("id-ID");
 }
 
-function egp(n) {
-  return Number(n || 0).toLocaleString("en-US",{
-    maximumFractionDigits:2
-  }) + " EGP";
+function egp(n){
+ return Number(n||0).toLocaleString("en-US",{maximumFractionDigits:2})+" EGP";
 }
 
-function weekKey() {
-  const date = new Date();
-  const d = new Date(Date.UTC(
-    date.getFullYear(),
-    date.getMonth(),
-    date.getDate()
-  ));
-  const day = d.getUTCDay() || 7;
-  d.setUTCDate(d.getUTCDate() + 4 - day);
-
-  const year = d.getUTCFullYear();
-  const start = new Date(Date.UTC(year,0,1));
-  const week = Math.ceil(
-    (((d-start)/86400000)+1)/7
-  );
-
-  return year + "-W" + String(week).padStart(2,"0");
+function weekKey(date=new Date()){
+ const d=new Date(Date.UTC(date.getFullYear(),date.getMonth(),date.getDate()));
+ const day=d.getUTCDay()||7;
+ d.setUTCDate(d.getUTCDate()+4-day);
+ const year=d.getUTCFullYear();
+ const start=new Date(Date.UTC(year,0,1));
+ const week=Math.ceil((((d-start)/86400000)+1)/7);
+ return year+"-W"+String(week).padStart(2,"0");
 }
 
-function monthKey() {
-  const d = new Date();
-  return d.getFullYear() + "-" +
-    String(d.getMonth()+1).padStart(2,"0");
+function monthKey(date=new Date()){
+ return date.getFullYear()+"-"+String(date.getMonth()+1).padStart(2,"0");
 }
 
-function currentWeek() {
-  const key = weekKey();
-
-  if (!data.weeks[key]) {
-    data.weeks[key] = {
-      exchanged:0,
-      wallet:0,
-      closed:false,
-      expenses:0
-    };
-  }
-
-  return data.weeks[key];
+function currentWeek(){
+ const key=weekKey();
+ if(!data.weeks[key]){
+  data.weeks[key]={exchanged:0,wallet:0,closed:false,expenses:0};
+ }
+ return data.weeks[key];
 }
 
-function availableIDR() {
-  let exchanged = 0;
+function availableIDR(){
+ let exchanged=0;
+ Object.values(data.weeks).forEach(w=>exchanged+=Number(w.exchanged||0));
+ return data.income-data.savedIDR-exchanged;
+}
 
-  Object.values(data.weeks).forEach(w => {
-    exchanged += Number(w.exchanged || 0);
+function record(type,amount,currency,description){
+ const now=new Date();
+ data.transactions.push({
+  type,amount,currency,description,
+  date:now.toISOString(),
+  week:weekKey(now),
+  month:monthKey(now)
+ });
+}
+
+function log(message){
+ data.history.unshift({
+  date:new Date().toLocaleString("id-ID"),
+  message
+ });
+ if(data.history.length>200)data.history.length=200;
+}
+
+function saveRate(){
+ const value=Number(document.getElementById("rate").value);
+ if(!value||value<=0)return alert("Masukkan kurs yang benar.");
+ data.rate=value;
+ log("Kurs diperbarui: Rp1.000.000 = "+value+" EGP");
+ persist();
+ alert("Kurs berhasil disimpan.");
+}
+
+function addIncome(){
+ const value=Number(document.getElementById("income").value);
+ if(!value||value<=0)return alert("Masukkan jumlah pemasukan.");
+ data.income+=value;
+ record("income",value,"IDR","Pemasukan");
+ log("Pemasukan: "+money(value));
+ document.getElementById("income").value="";
+ persist();
+ alert("Pemasukan berhasil dicatat.");
+}
+
+function saveWeekly(){
+ const key=weekKey();
+ if(data.weeklySavings[key])return alert("Tabungan mingguan sudah disetor.");
+ if(availableIDR()<120000)return alert("Saldo Rupiah tidak mencukupi.");
+ data.weeklySavings[key]=true;
+ data.savedIDR+=120000;
+ record("weeklySaving",120000,"IDR","Tabungan wajib mingguan");
+ log("Tabungan wajib mingguan: "+money(120000));
+ persist();
+ alert("Tabungan mingguan berhasil disetor.");
+}
+
+function saveMonthly(){
+ const key=monthKey();
+ if(data.monthlySavings[key])return alert("Tabungan bulanan sudah disetor.");
+ if(availableIDR()<200000)return alert("Saldo Rupiah tidak mencukupi.");
+ data.monthlySavings[key]=true;
+ data.savedIDR+=200000;
+ record("monthlySaving",200000,"IDR","Tabungan wajib bulanan");
+ log("Tabungan wajib bulanan: "+money(200000));
+ persist();
+ alert("Tabungan bulanan berhasil disetor.");
+}
+
+function exchangeMoney(){
+ const value=Number(document.getElementById("exchange").value);
+ const w=currentWeek();
+
+ if(w.closed)return alert("Minggu ini sudah ditutup.");
+ if(!data.weeklySavings[weekKey()])return alert("Setor tabungan wajib mingguan terlebih dahulu.");
+ if(!data.monthlySavings[monthKey()])return alert("Setor tabungan wajib bulanan terlebih dahulu.");
+ if(!data.rate||data.rate<=0)return alert("Simpan kurs terlebih dahulu.");
+ if(!value||value<=0)return alert("Masukkan jumlah penukaran.");
+ if(w.exchanged+value>350000)return alert("Batas belanja minggu ini Rp350.000.");
+ if(availableIDR()<value)return alert("Saldo Rupiah tidak mencukupi.");
+
+ const converted=value/1000000*data.rate;
+ w.exchanged+=value;
+ w.wallet+=converted;
+
+ record("exchange",value,"IDR","Penukaran menjadi "+egp(converted));
+ log("Penukaran "+money(value)+" menjadi "+egp(converted));
+
+ document.getElementById("exchange").value="";
+ persist();
+ alert("Berhasil ditukar: "+egp(converted));
+}
+
+function addExpense(){
+ const name=document.getElementById("expenseName").value.trim();
+ const amount=Number(document.getElementById("expenseAmount").value);
+ const w=currentWeek();
+
+ if(w.closed)return alert("Minggu ini sudah ditutup.");
+ if(!name)return alert("Masukkan nama barang.");
+ if(!amount||amount<=0)return alert("Masukkan jumlah pengeluaran.");
+ if(amount>w.wallet)return alert("Saldo dompet EGP tidak mencukupi.");
+
+ w.wallet-=amount;
+ w.expenses+=amount;
+
+ record("expense",amount,"EGP",name);
+ log("Belanja "+name+": "+egp(amount));
+
+ document.getElementById("expenseName").value="";
+ document.getElementById("expenseAmount").value="";
+ persist();
+}
+
+function closeWeek(){
+ const w=currentWeek();
+ if(w.closed)return alert("Minggu ini sudah ditutup.");
+
+ const remainder=w.wallet;
+ if(!confirm("Pindahkan sisa "+egp(remainder)+" ke tabungan EGP?"))return;
+
+ data.savedEGP+=remainder;
+ w.wallet=0;
+ w.closed=true;
+
+ record("egpSaving",remainder,"EGP","Sisa belanja masuk tabungan EGP");
+ log("Penutupan minggu. Tabungan EGP bertambah "+egp(remainder));
+
+ persist();
+ alert("Minggu berhasil ditutup.");
+}
+
+function total(type,period,field){
+ return data.transactions
+  .filter(t=>t.type===type&&t[field]===period)
+  .reduce((sum,t)=>sum+Number(t.amount||0),0);
+}
+
+function reportRow(label,value){
+ const row=document.createElement("div");
+ row.className="report-row";
+ const left=document.createElement("span");
+ left.textContent=label;
+ const right=document.createElement("strong");
+ right.textContent=value;
+ row.append(left,right);
+ return row;
+}
+
+function renderReports(){
+ const wk=weekKey();
+ const mo=monthKey();
+
+ document.getElementById("weekTitle").textContent="Periode: "+wk;
+ const wr=document.getElementById("weeklyReport");
+ wr.innerHTML="";
+ wr.append(
+  reportRow("Pemasukan",money(total("income",wk,"week"))),
+  reportRow("Tabungan wajib mingguan",money(total("weeklySaving",wk,"week"))),
+  reportRow("Tabungan wajib bulanan",money(total("monthlySaving",wk,"week"))),
+  reportRow("Rupiah ditukar",money(total("exchange",wk,"week"))),
+  reportRow("Pengeluaran dapur",egp(total("expense",wk,"week"))),
+  reportRow("Masuk tabungan EGP",egp(total("egpSaving",wk,"week")))
+ );
+
+ document.getElementById("monthTitle").textContent="Periode: "+mo;
+ const mr=document.getElementById("monthlyReport");
+ mr.innerHTML="";
+ mr.append(
+  reportRow("Pemasukan",money(total("income",mo,"month"))),
+  reportRow("Tabungan wajib mingguan",money(total("weeklySaving",mo,"month"))),
+  reportRow("Tabungan wajib bulanan",money(total("monthlySaving",mo,"month"))),
+  reportRow("Total tabungan wajib IDR",money(
+   total("weeklySaving",mo,"month")+total("monthlySaving",mo,"month")
+  )),
+  reportRow("Rupiah ditukar",money(total("exchange",mo,"month"))),
+  reportRow("Pengeluaran dapur",egp(total("expense",mo,"month"))),
+  reportRow("Masuk tabungan EGP",egp(total("egpSaving",mo,"month")))
+ );
+}
+
+function render(){
+ const w=currentWeek();
+
+ document.getElementById("idr").textContent=money(availableIDR());
+ document.getElementById("wallet").textContent=egp(w.wallet);
+ document.getElementById("savingIDR").textContent=money(data.savedIDR);
+ document.getElementById("savingEGP").textContent=egp(data.savedEGP);
+ document.getElementById("rate").value=data.rate||"";
+
+ document.getElementById("savingStatus").textContent=
+  "Mingguan: "+(data.weeklySavings[weekKey()]?"Sudah disetor":"Belum disetor")+
+  " | Bulanan: "+(data.monthlySavings[monthKey()]?"Sudah disetor":"Belum disetor");
+
+ document.getElementById("exchangeStatus").textContent=
+  "Sudah ditukar minggu ini: "+money(w.exchanged)+
+  " | Sisa batas: "+money(Math.max(0,350000-w.exchanged))+
+  (w.closed?" | Minggu sudah ditutup":"");
+
+ const history=document.getElementById("history");
+ history.innerHTML="";
+
+ if(!data.history.length){
+  history.textContent="Belum ada transaksi.";
+  history.className="note";
+ }else{
+  history.className="";
+  data.history.forEach(item=>{
+   const div=document.createElement("div");
+   div.className="item";
+   const date=document.createElement("small");
+   date.className="note";
+   date.textContent=item.date;
+   const desc=document.createElement("div");
+   desc.textContent=item.message;
+   div.append(date,desc);
+   history.appendChild(div);
   });
+ }
 
-  return data.income - data.savedIDR - exchanged;
+ renderReports();
 }
 
-function log(message) {
-  data.history.unshift({
-    date:new Date().toLocaleString("id-ID"),
-    message:message
-  });
-
-  if (data.history.length > 200) {
-    data.history.length = 200;
-  }
+function backup(){
+ const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;
+ a.download="cadangan-dapur-kirom.json";
+ a.click();
+ URL.revokeObjectURL(url);
 }
 
-function saveRate() {
-  const value = Number(document.getElementById("rate").value);
+function restore(){
+ const file=document.getElementById("restoreFile").files[0];
+ if(!file)return alert("Pilih file cadangan terlebih dahulu.");
 
-  if (!value || value <= 0) {
-    return alert("Masukkan kurs yang benar.");
+ const reader=new FileReader();
+ reader.onload=()=>{
+  try{
+   const restored=JSON.parse(reader.result);
+   if(!restored||typeof restored.income!=="number"||!restored.weeks)throw new Error();
+   if(!confirm("Ganti data sekarang dengan data cadangan?"))return;
+
+   data={...emptyData(),...restored};
+   if(!Array.isArray(data.transactions))data.transactions=[];
+   persist();
+   alert("Data berhasil dipulihkan.");
+  }catch(e){
+   alert("File cadangan tidak valid.");
   }
-
-  data.rate = value;
-  log("Kurs diperbarui: Rp1.000.000 = " + value + " EGP");
-  persist();
-
-  alert("Kurs berhasil disimpan.");
-}
-
-function addIncome() {
-  const value = Number(document.getElementById("income").value);
-
-  if (!value || value <= 0) {
-    return alert("Masukkan jumlah pemasukan.");
-  }
-
-  data.income += value;
-  log("Pemasukan: " + money(value));
-
-  document.getElementById("income").value = "";
-  persist();
-
-  alert("Pemasukan berhasil dicatat.");
-}
-
-function saveWeekly() {
-  const key = weekKey();
-
-  if (data.weeklySavings[key]) {
-    return alert("Tabungan mingguan minggu ini sudah disetor.");
-  }
-
-  if (availableIDR() < 120000) {
-    return alert("Saldo Rupiah tidak mencukupi.");
-  }
-
-  data.weeklySavings[key] = true;
-  data.savedIDR += 120000;
-
-  log("Tabungan wajib mingguan: " + money(120000));
-  persist();
-
-  alert("Tabungan wajib mingguan berhasil disetor.");
-}
-
-function saveMonthly() {
-  const key = monthKey();
-
-  if (data.monthlySavings[key]) {
-    return alert("Tabungan bulanan bulan ini sudah disetor.");
-  }
-
-  if (availableIDR() < 200000) {
-    return alert("Saldo Rupiah tidak mencukupi.");
-  }
-
-  data.monthlySavings[key] = true;
-  data.savedIDR += 200000;
-
-  log("Tabungan wajib bulanan: " + money(200000));
-  persist();
-
-  alert("Tabungan wajib bulanan berhasil disetor.");
-}
-
-function exchangeMoney() {
-  const value = Number(document.getElementById("exchange").value);
-  const w = currentWeek();
-
-  if (w.closed) {
-    return alert("Minggu ini sudah ditutup.");
-  }
-
-  if (!data.weeklySavings[weekKey()]) {
-    return alert("Setor tabungan wajib mingguan terlebih dahulu.");
-  }
-
-  if (!data.monthlySavings[monthKey()]) {
-    return alert("Setor tabungan wajib bulanan terlebih dahulu.");
-  }
-
-  if (!data.rate || data.rate <= 0) {
-    return alert("Simpan kurs terlebih dahulu.");
-  }
-
-  if (!value || value <= 0) {
-    return alert("Masukkan jumlah penukaran.");
-  }
-
-  if (w.exchanged + value > 350000) {
-    return alert("Batas anggaran belanja minggu ini Rp350.000.");
-  }
-
-  if (availableIDR() < value) {
-    return alert("Saldo Rupiah tidak mencukupi.");
-  }
-
-  const converted = value / 1000000 * data.rate;
-
-  w.exchanged += value;
-  w.wallet += converted;
-
-  log("Penukaran " + money(value) + " menjadi " + egp(converted));
-
-  document.getElementById("exchange").value = "";
-  persist();
-
-  alert("Berhasil ditukar. " + egp(converted) + " masuk ke dompet belanja.");
-}
-
-function addExpense() {
-  const name = document.getElementById("expenseName").value.trim();
-  const amount = Number(document.getElementById("expenseAmount").value);
-  const w = currentWeek();
-
-  if (w.closed) {
-    return alert("Minggu ini sudah ditutup.");
-  }
-
-  if (!name) {
-    return alert("Masukkan nama barang.");
-  }
-
-  if (!amount || amount <= 0) {
-    return alert("Masukkan jumlah pengeluaran.");
-  }
-
-  if (amount > w.wallet) {
-    return alert("Saldo dompet EGP tidak mencukupi.");
-  }
-
-  w.wallet -= amount;
-  w.expenses += amount;
-
-  log("Belanja " + name + ": " + egp(amount));
-
-  document.getElementById("expenseName").value = "";
-  document.getElementById("expenseAmount").value = "";
-
-  persist();
-}
-
-function closeWeek() {
-  const w = currentWeek();
-
-  if (w.closed) {
-    return alert("Minggu ini sudah ditutup.");
-  }
-
-  const remainder = w.wallet;
-
-  if (!confirm(
-    "Pindahkan sisa " + egp(remainder) +
-    " ke tabungan EGP dan tutup minggu ini?"
-  )) {
-    return;
-  }
-
-  data.savedEGP += remainder;
-  w.wallet = 0;
-  w.closed = true;
-
-  log("Penutupan minggu. Tabungan EGP bertambah " + egp(remainder));
-
-  persist();
-
-  alert("Minggu berhasil ditutup.");
-}
-
-function render() {
-  const w = currentWeek();
-
-  document.getElementById("idr").textContent =
-    money(availableIDR());
-
-  document.getElementById("wallet").textContent =
-    egp(w.wallet);
-
-  document.getElementById("savingIDR").textContent =
-    money(data.savedIDR);
-
-  document.getElementById("savingEGP").textContent =
-    egp(data.savedEGP);
-
-  document.getElementById("rate").value =
-    data.rate || "";
-
-  document.getElementById("savingStatus").textContent =
-    "Mingguan: " +
-    (data.weeklySavings[weekKey()] ? "Sudah disetor" : "Belum disetor") +
-    " | Bulanan: " +
-    (data.monthlySavings[monthKey()] ? "Sudah disetor" : "Belum disetor");
-
-  document.getElementById("exchangeStatus").textContent =
-    "Sudah ditukar minggu ini: " + money(w.exchanged) +
-    " | Sisa batas: " + money(Math.max(0,350000-w.exchanged)) +
-    (w.closed ? " | Minggu sudah ditutup" : "");
-
-  const history = document.getElementById("history");
-  history.innerHTML = "";
-
-  if (!data.history.length) {
-    history.textContent = "Belum ada transaksi.";
-    history.className = "note";
-  } else {
-    history.className = "";
-
-    data.history.forEach(item => {
-      const div = document.createElement("div");
-      div.className = "item";
-
-      const date = document.createElement("small");
-      date.className = "note";
-      date.textContent = item.date;
-
-      const desc = document.createElement("div");
-      desc.textContent = item.message;
-
-      div.append(date,desc);
-      history.appendChild(div);
-    });
-  }
-}
-
-function backup() {
-  const blob = new Blob(
-    [JSON.stringify(data,null,2)],
-    {type:"application/json"}
-  );
-
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-
-  a.href = url;
-  a.download = "cadangan-dapur-kirom.json";
-  a.click();
-
-  URL.revokeObjectURL(url);
-}
-
-function restore() {
-  const file = document.getElementById("restoreFile").files[0];
-
-  if (!file) {
-    return alert("Pilih file cadangan terlebih dahulu.");
-  }
-
-  const reader = new FileReader();
-
-  reader.onload = () => {
-    try {
-      const restored = JSON.parse(reader.result);
-
-      if (
-        !restored ||
-        typeof restored.income !== "number" ||
-        !restored.weeks
-      ) {
-        throw new Error("Data tidak valid");
-      }
-
-      if (!confirm("Ganti data sekarang dengan data cadangan?")) {
-        return;
-      }
-
-      data = {...emptyData(),...restored};
-      persist();
-
-      alert("Data berhasil dipulihkan.");
-    } catch(e) {
-      alert("File cadangan tidak valid.");
-    }
-  };
-
-  reader.readAsText(file);
+ };
+ reader.readAsText(file);
 }
 
 render();
 </script>
 </body>
 </html>
+
