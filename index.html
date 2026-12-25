@@ -1,73 +1,164 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dapur Kirom</title>
 <style>
+:root{--blue:#1769aa;--light:#eaf4ff;--dark:#123b61}
 *{box-sizing:border-box}
-body{margin:0;background:#eef3fa;color:#17365d;font-family:Arial,sans-serif}
-header{background:#173d70;color:white;padding:25px 20px;border-radius:0 0 22px 22px}
+body{margin:0;background:#f2f6fb;color:#243447;font-family:Arial,sans-serif}
+header{background:linear-gradient(135deg,#1769aa,#123b61);color:white;padding:25px 18px;border-radius:0 0 24px 24px}
 header h1{margin:0;font-size:25px}
-header p{color:#c5d9f5}
-main{padding:18px;max-width:600px;margin:auto}
-.card{background:white;padding:18px;border-radius:15px;margin-bottom:15px;box-shadow:0 3px 12px #0000000c}
-h3{margin-top:0}
-.amount{font-size:25px;font-weight:bold}
-.row{display:flex;justify-content:space-between;margin:12px 0}
-input,button{width:100%;padding:12px;border-radius:9px;border:1px solid #ccd7e5;margin:6px 0}
-button{background:#1d5795;color:white;border:0;font-weight:bold}
-small{color:#718096}
+header p{margin:7px 0 0;opacity:.85}
+main{max-width:650px;margin:auto;padding:15px}
+.card{background:white;border-radius:15px;padding:17px;margin-bottom:13px;box-shadow:0 3px 12px #0000000b}
+h2{font-size:17px;margin:0 0 14px;color:var(--dark)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:var(--light);padding:13px;border-radius:12px}
+.stat small{color:#536b82}
+.stat strong{display:block;font-size:19px;margin-top:7px;color:var(--dark)}
+label{display:block;font-size:13px;margin:12px 0 5px}
+input,select{width:100%;padding:12px;border:1px solid #d4dfeb;border-radius:9px;font-size:15px;background:white}
+button{background:var(--blue);color:white;border:0;border-radius:9px;padding:12px 15px;font-weight:bold;cursor:pointer;margin-top:12px;width:100%}
+.secondary{background:#e6f1fc;color:var(--dark)}
+.danger{background:#b83232;width:auto;padding:7px 10px;margin:0}
+.muted{font-size:12px;color:#728096}
+.transaction{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #edf0f4;padding:11px 0;gap:10px}
+.transaction:last-child{border:0}
 </style>
 </head>
 <body>
 <header>
-<h1>Dapur Kirom</h1>
-<p>Kelola belanja, tabungan dan kebutuhan dapur.</p>
+<h1>🍃 Dapur Kirom</h1>
+<p>Kelola kebutuhan, belanja, dan tabungan bulanan.</p>
 </header>
 <main>
-<div class="card">
-<small>SALDO TERSISA</small>
-<div class="amount" id="saldo">0 EGP</div>
-</div>
 
-<div class="card">
-<h3>Anggaran Mingguan</h3>
-<div class="row"><span>Batas belanja</span><b>Rp350.000</b></div>
-<div class="row"><span>Tabungan tambahan</span><b>Rp150.000</b></div>
-<div class="row"><span>Tabungan wajib</span><b>Rp120.000</b></div>
+<section class="card">
+<h2>Dashboard Keuangan</h2>
+<div class="grid">
+<div class="stat"><small>Total pemasukan</small><strong id="income">0 EGP</strong></div>
+<div class="stat"><small>Pengeluaran</small><strong id="expense">0 EGP</strong></div>
+<div class="stat"><small>Saldo tersisa</small><strong id="balance">0 EGP</strong></div>
+<div class="stat"><small>Tabungan terkumpul</small><strong id="saved">0 EGP</strong></div>
 </div>
+</section>
 
-<div class="card">
-<h3>Tabungan Bulanan</h3>
-<div class="row"><span>Target</span><b>2.000 EGP</b></div>
-<div class="row"><span>Cadangan minyak</span><b>140 EGP</b></div>
-<div class="row"><span>Tabungan terkumpul</span><b id="tabungan">0 EGP</b></div>
+<section class="card">
+<h2>Pengaturan Anggaran</h2>
+<label>Kurs 1 EGP dalam IDR</label>
+<input id="rate" type="number" placeholder="Contoh: 4500">
+<button onclick="saveRate()">Simpan Kurs</button>
+<p class="muted">Masukkan kurs aktual sesuai nilai penukaran uangmu.</p>
+<div class="grid">
+<div class="stat"><small>Belanja mingguan</small><strong>Rp350.000</strong></div>
+<div class="stat"><small>Tabungan tambahan</small><strong>Rp150.000</strong></div>
+<div class="stat"><small>Tabungan wajib</small><strong>Rp120.000</strong></div>
+<div class="stat"><small>Target tabungan</small><strong>2.000 EGP</strong></div>
 </div>
+<p class="muted">Cadangan minyak: 140 EGP/bulan.</p>
+</section>
 
-<div class="card">
-<h3>Catat Belanja</h3>
-<input id="nama" placeholder="Nama barang">
-<input id="harga" type="number" placeholder="Harga dalam EGP">
-<button onclick="tambah()">Simpan Belanja</button>
-<div id="daftar"></div>
+<section class="card">
+<h2>Catat Pemasukan</h2>
+<label>Jumlah kiriman (IDR)</label>
+<input id="remit" type="number" placeholder="Contoh: 1350000">
+<button onclick="addRemit()">Simpan Pemasukan</button>
+</section>
+
+<section class="card">
+<h2>Catat Pengeluaran</h2>
+<label>Nama barang atau kebutuhan</label>
+<input id="item" placeholder="Contoh: Beras, telur, minyak">
+<label>Jumlah (EGP)</label>
+<input id="amount" type="number" placeholder="Jumlah pengeluaran">
+<label>Kategori</label>
+<select id="category">
+<option>Belanja mingguan</option>
+<option>Kebutuhan bulanan</option>
+<option>Pribadi</option>
+<option>Lainnya</option>
+</select>
+<button onclick="addExpense()">Simpan Pengeluaran</button>
+</section>
+
+<section class="card">
+<h2>Tabungan</h2>
+<label>Jumlah tabungan (EGP)</label>
+<input id="saving" type="number" placeholder="Masukkan jumlah">
+<button onclick="addSaving()">Simpan Tabungan</button>
+<p class="muted">Target bulanan: 2.000 EGP</p>
+<div style="background:#e6edf5;height:12px;border-radius:10px;overflow:hidden;margin-top:10px">
+<div id="progress" style="height:100%;width:0%;background:#1769aa"></div>
 </div>
+<p id="progressText" class="muted">0% tercapai</p>
+</section>
 
+<section class="card">
+<h2>Riwayat Transaksi</h2>
+<div id="history"></div>
+<button class="secondary" onclick="exportData()">Unduh Cadangan Data</button>
+</section>
 </main>
+
 <script>
-let total=0;
-let tabungan=0;
-function tambah(){
-let nama=document.getElementById('nama').value;
-let harga=Number(document.getElementById('harga').value);
-if(!nama||harga<=0)return alert('Masukkan barang dan harga!');
-total+=harga;
-document.getElementById('saldo').innerText=total+' EGP pengeluaran';
-document.getElementById('daftar').innerHTML+=
-'<div class="row"><span>'+nama+'</span><b>'+harga+' EGP</b></div>';
-document.getElementById('nama').value='';
-document.getElementById('harga').value='';
+const KEY='dapurKiromDataV1';
+let data=JSON.parse(localStorage.getItem(KEY)||'{"income":[],"expense":[],"saving":[],"rate":0}');
+function persist(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function fmt(n){return new Intl.NumberFormat('id-ID',{maximumFractionDigits:2}).format(n)}
+function saveRate(){
+let r=Number(document.getElementById('rate').value);
+if(r<=0)return alert('Masukkan kurs yang benar.');
+data.rate=r;persist();alert('Kurs disimpan.');
 }
+function addRemit(){
+let n=Number(document.getElementById('remit').value);
+if(n<=0||data.rate<=0)return alert('Masukkan jumlah kiriman dan kurs terlebih dahulu.');
+data.income.push({name:'Kiriman uang',idr:n,amount:n/data.rate,date:new Date().toISOString()});
+document.getElementById('remit').value='';persist();
+}
+function addExpense(){
+let name=document.getElementById('item').value.trim();
+let amount=Number(document.getElementById('amount').value);
+let category=document.getElementById('category').value;
+if(!name||amount<=0)return alert('Lengkapi nama dan jumlah belanja.');
+data.expense.push({name,amount,category,date:new Date().toISOString()});
+document.getElementById('item').value='';
+document.getElementById('amount').value='';persist();
+}
+function addSaving(){
+let amount=Number(document.getElementById('saving').value);
+if(amount<=0)return alert('Masukkan jumlah tabungan.');
+data.saving.push({name:'Tabungan',amount,date:new Date().toISOString()});
+document.getElementById('saving').value='';persist();
+}
+function render(){
+let income=data.income.reduce((s,x)=>s+x.amount,0);
+let expense=data.expense.reduce((s,x)=>s+x.amount,0);
+let saved=data.saving.reduce((s,x)=>s+x.amount,0);
+document.getElementById('income').textContent=fmt(income)+' EGP';
+document.getElementById('expense').textContent=fmt(expense)+' EGP';
+document.getElementById('balance').textContent=fmt(income-expense-saved)+' EGP';
+document.getElementById('saved').textContent=fmt(saved)+' EGP';
+document.getElementById('rate').value=data.rate||'';
+let p=Math.min(saved/2000*100,100);
+document.getElementById('progress').style.width=p+'%';
+document.getElementById('progressText').textContent=p.toFixed(1)+'% tercapai dari target 2.000 EGP';
+let all=[...data.income,...data.expense,...data.saving].sort((a,b)=>new Date(b.date)-new Date(a.date));
+document.getElementById('history').innerHTML=all.length?all.map(x=>`
+<div class="transaction">
+<div><strong>${escapeHTML(x.name)}</strong><div class="muted">${new Date(x.date).toLocaleDateString('id-ID')} · ${escapeHTML(x.category||'Pemasukan/Tabungan')}</div></div>
+<strong>${fmt(x.amount)} EGP</strong>
+</div>`).join(''):'<p class="muted">Belum ada transaksi.</p>';
+}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function exportData(){
+let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='cadangan-dapur-kirom.json';a.click();URL.revokeObjectURL(a.href);
+}
+render();
 </script>
 </body>
 </html>
