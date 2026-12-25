@@ -77,6 +77,21 @@ footer{text-align:center;color:#8291a0;font-size:11px;padding:15px}
 <button onclick="saveWeekly()">Setor Tabungan Mingguan Rp120.000</button>
 <button class="secondary" onclick="saveMonthly()">Setor Tabungan Bulanan Rp200.000</button>
 <p class="note" id="savingStatus"></p>
+ <hr>
+<h3>Tabungan Bebas</h3>
+<label>Nominal setoran (Rupiah)</label>
+<input
+  id="freeSavingAmount"
+  type="number"
+  min="1"
+  placeholder="Contoh: 50000"
+>
+<button class="green" onclick="saveFree()">
+  Setor Tabungan Bebas
+</button>
+<p class="note">
+  Setoran bebas dapat dilakukan kapan saja sesuai saldo yang tersedia.
+</p>
 </section>
 
 <section class="card">
@@ -260,6 +275,23 @@ function saveMonthly(){
  persist();
  alert("Tabungan bulanan berhasil disetor.");
 }
+ function saveFree(){
+ const input=document.getElementById("freeSavingAmount");
+ const value=Number(input.value);
+
+ if(!value||value<=0)return alert("Masukkan nominal setoran.");
+ if(availableIDR()<value)return alert("Saldo Rupiah tidak mencukupi.");
+
+ data.savedIDR+=value;
+ data.freeSavings=(data.freeSavings||0)+value;
+
+ record("freeSaving",value,"IDR","Tabungan bebas");
+ log("Tabungan bebas: "+money(value));
+
+ input.value="";
+ persist();
+ alert("Setoran bebas berhasil disimpan.");
+}
 
 function exchangeMoney(){
  const value=Number(document.getElementById("exchange").value);
@@ -267,7 +299,6 @@ function exchangeMoney(){
 
  if(w.closed)return alert("Minggu ini sudah ditutup.");
  if(!data.weeklySavings[weekKey()])return alert("Setor tabungan wajib mingguan terlebih dahulu.");
- if(!data.monthlySavings[monthKey()])return alert("Setor tabungan wajib bulanan terlebih dahulu.");
  if(!data.rate||data.rate<=0)return alert("Simpan kurs terlebih dahulu.");
  if(!value||value<=0)return alert("Masukkan jumlah penukaran.");
  if(w.exchanged+value>350000)return alert("Batas belanja minggu ini Rp350.000.");
@@ -352,6 +383,7 @@ function renderReports(){
   reportRow("Pemasukan",money(total("income",wk,"week"))),
   reportRow("Tabungan wajib mingguan",money(total("weeklySaving",wk,"week"))),
   reportRow("Tabungan wajib bulanan",money(total("monthlySaving",wk,"week"))),
+  reportRow("Tabungan bebas",money(total("freeSaving",wk,"week"))),
   reportRow("Rupiah ditukar",money(total("exchange",wk,"week"))),
   reportRow("Pengeluaran dapur",egp(total("expense",wk,"week"))),
   reportRow("Masuk tabungan EGP",egp(total("egpSaving",wk,"week")))
@@ -364,8 +396,14 @@ function renderReports(){
   reportRow("Pemasukan",money(total("income",mo,"month"))),
   reportRow("Tabungan wajib mingguan",money(total("weeklySaving",mo,"month"))),
   reportRow("Tabungan wajib bulanan",money(total("monthlySaving",mo,"month"))),
+  reportRow("Tabungan bebas",money(total("freeSaving",mo,"month"))),
   reportRow("Total tabungan wajib IDR",money(
-   total("weeklySaving",mo,"month")+total("monthlySaving",mo,"month")
+  total("weeklySaving",mo,"month")+total("monthlySaving",mo,"month")
+  )),
+   reportRow("Total seluruh setoran IDR",money(
+   total("weeklySaving",mo,"month")+
+   total("monthlySaving",mo,"month")+
+   total("freeSaving",mo,"month")
   )),
   reportRow("Rupiah ditukar",money(total("exchange",mo,"month"))),
   reportRow("Pengeluaran dapur",egp(total("expense",mo,"month"))),
