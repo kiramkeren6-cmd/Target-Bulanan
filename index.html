@@ -41,6 +41,13 @@ footer{text-align:center;color:#8291a0;font-size:11px;padding:15px}
 </header>
 
 <main>
+ <div class="card">
+ <h2>Pengaturan Data</h2>
+ <button class="red" onclick="resetAll()">
+  Reset Semua Data
+ </button>
+ <p class="note">Menghapus seluruh saldo, tabungan, dan riwayat transaksi.</p>
+</div>
 
 <section class="card">
 <h2>Ringkasan Keuangan</h2>
@@ -461,6 +468,20 @@ function backup(){
  a.download="cadangan-dapur-kirom.json";
  a.click();
  URL.revokeObjectURL(url);
+}
+ function resetAll(){
+ if(!confirm("Semua saldo, tabungan, pemasukan, dan riwayat akan dihapus. Lanjutkan?")){
+  return;
+ }
+
+ if(!confirm("Yakin ingin menghapus seluruh data?")){
+  return;
+ }
+
+ data=emptyData();
+ persist();
+
+ alert("Semua data berhasil direset.");
 }
 
 function restore(){
