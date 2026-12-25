@@ -511,13 +511,14 @@ function restore(){
 render();
 </script>
  <script>
+</script>
+<script>
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
     navigator.serviceWorker.register("./sw.js")
       .catch(error => console.error("Service Worker:", error));
   });
 }
-</script>
-</body>
+</script></body>
 </html>
 
