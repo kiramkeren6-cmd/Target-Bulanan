@@ -48,8 +48,9 @@ button{background:var(--blue);color:white;border:0;border-radius:9px;padding:12p
 
 <section class="card">
 <h2>Pengaturan Anggaran</h2>
-<label>Kurs 1 EGP dalam IDR</label>
-<input id="rate" type="number" placeholder="Contoh: 4500">
+<label>Kurs penukaran</label>
+<p>Rp1.000.000 = berapa EGP?</p>
+<input id="rate" type="number" placeholder="Contoh: 7000">
 <button onclick="saveRate()">Simpan Kurs</button>
 <p class="muted">Masukkan kurs aktual sesuai nilai penukaran uangmu.</p>
 <div class="grid">
@@ -115,9 +116,21 @@ data.rate=r;persist();alert('Kurs disimpan.');
 }
 function addRemit(){
 let n=Number(document.getElementById('remit').value);
-if(n<=0||data.rate<=0)return alert('Masukkan jumlah kiriman dan kurs terlebih dahulu.');
-data.income.push({name:'Kiriman uang',idr:n,amount:n/data.rate,date:new Date().toISOString()});
-document.getElementById('remit').value='';persist();
+
+if(n<=0 || data.rate<=0)
+return alert('Masukkan jumlah kiriman dan kurs terlebih dahulu.');
+
+let egp=(n/1000000)*data.rate;
+
+data.income.push({
+name:'Kiriman uang',
+idr:n,
+amount:egp,
+date:new Date().toISOString()
+});
+
+document.getElementById('remit').value='';
+persist();
 }
 function addExpense(){
 let name=document.getElementById('item').value.trim();
